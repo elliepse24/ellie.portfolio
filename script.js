@@ -1,283 +1,269 @@
-/* ================================
-   ID CARD FLIP ANIMATION
-================================ */
+(() => {
+    "use strict";
 
-const idCard =
-    document.getElementById("idCard");
+    /* ================================
+       HELPERS
+    ================================ */
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const contactLink =
-    document.querySelector(
-        'a[href="#contact"]'
+    const prefersReducedMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const smoothScroll = (element) =>
+        element?.scrollIntoView({
+            behavior: prefersReducedMotion ? "auto" : "smooth",
+            block: "start"
+        });
+
+
+    /* ================================
+       ELEMENTS
+    ================================ */
+    const idCard = $("#idCard");
+    const idFront = $("#idFront");
+    const idBack = $("#idBack");
+
+    const navToggle = $("#navToggle");
+    const navLinksList = $("#navLinks");
+    const dropdown = $(".dropdown");
+    const requirementsToggle = $("#requirementsToggle");
+    const requirementsMenu = $("#requirementsMenu");
+
+    const requirementsSection = $("#requirements");
+    const folderContainer = $("#folderContainer");
+    const display = $("#requirementDisplay");
+    const toolbar = $("#requirementToolbar");
+    const backButton = $("#backButton");
+
+    // id -> content element, e.g. "fproj" -> <div id="fproj">
+    const contents = new Map(
+        $$(".requirement-content").map((el) => [el.id, el])
     );
 
-
-/* Clicking the ID card */
-
-idCard?.addEventListener("click", () => {
-
-    idCard.classList.toggle("flipped");
-
-});
+    let activeRequirement = null;
+    let lastFolderButton = null;
 
 
-/* Clicking CONTACT in navigation */
+    /* ================================
+       ID CARD
+    ================================ */
+    function setFlipped(flipped) {
+        idCard.classList.toggle("flipped", flipped);
 
-contactLink?.addEventListener("click", (event) => {
-
-    event.preventDefault();
-
-    idCard?.classList.add("flipped");
-
-    document
-        .getElementById("home")
-        ?.scrollIntoView({
-            behavior: "smooth"
-        });
-
-});
-
-
-/* ================================
-   COURSE REQUIREMENTS
-================================ */
-
-const dropdown =
-    document.querySelector(".dropdown");
-
-const requirementsToggle =
-    document.getElementById("requirementsToggle");
-
-const folders =
-    document.getElementById("folderContainer");
-
-const display =
-    document.getElementById("requirementDisplay");
-
-const backButton =
-    document.querySelector(".back-to-folders");
-
-let activeRequirement = null;
-
-
-/* ================================
-   COURSE REQUIREMENTS BUTTON
-================================ */
-
-requirementsToggle?.addEventListener("click", (event) => {
-
-    event.preventDefault();
-
-    /*
-     * If a requirement is currently open,
-     * clicking COURSE REQUIREMENTS again
-     * returns to the three folders.
-     */
-
-    if (activeRequirement) {
-
-        resetRequirements();
-
-        dropdown.classList.remove("open");
-
-        return;
+        // the hidden side should not be reachable by keyboard / screen readers
+        idFront.inert = flipped;
+        idBack.inert = !flipped;
     }
 
+    if (idCard) {
+        setFlipped(false);
 
-    /*
-     * Otherwise open/close dropdown.
-     */
+        idCard.addEventListener("click", (event) => {
+            // links on the back of the card should work without flipping it
+            if (event.target.closest("a")) return;
 
-    dropdown.classList.toggle("open");
-
-});
-
-
-/* ================================
-   DROPDOWN LINKS
-================================ */
-
-document
-    .querySelectorAll(".dropdown-menu a[data-section]")
-    .forEach(link => {
-
-        link.addEventListener("click", event => {
-
-            event.preventDefault();
-
-            const requirement =
-                link.dataset.section;
-
-            showRequirement(requirement);
-
-            dropdown.classList.remove("open");
-
-            document
-                .getElementById("requirements")
-                ?.scrollIntoView({
-                    behavior: "smooth"
-                });
-
+            setFlipped(!idCard.classList.contains("flipped"));
         });
 
+        idCard.addEventListener("keydown", (event) => {
+            if (event.target !== idCard) return;
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setFlipped(!idCard.classList.contains("flipped"));
+            }
+        });
+    }
+
+    /* Scale the card down on small screens so it never overflows. */
+    function fitIdCard() {
+        const available = document.documentElement.clientWidth * 0.9;
+        const scale = Math.min(1, available / 900);
+
+        document.documentElement.style.setProperty("--card-scale", scale.toFixed(3));
+    }
+
+    let resizeFrame = null;
+
+    window.addEventListener("resize", () => {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(fitIdCard);
+    });
+
+    fitIdCard();
+
+
+    /* ================================
+       NAVIGATION
+    ================================ */
+    function setMobileMenu(open) {
+        navLinksList.classList.toggle("open", open);
+        navToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    function setDropdown(open) {
+        dropdown.classList.toggle("open", open);
+        requirementsToggle.setAttribute("aria-expanded", String(open));
+    }
+
+    navToggle?.addEventListener("click", () => {
+        setMobileMenu(!navLinksList.classList.contains("open"));
+    });
+
+    /* Highlight the nav link of the section currently in view. */
+    const navAnchors = $$('.nav-links > li > a[href^="#"]');
+
+    const sectionObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+
+                navAnchors.forEach((link) => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === `#${entry.target.id}`
+                    );
+                });
+            });
+        },
+        { rootMargin: "-45% 0px -50% 0px" }
+    );
+
+    ["home", "about", "requirements", "education"].forEach((id) => {
+        const section = document.getElementById(id);
+        if (section) sectionObserver.observe(section);
+    });
+
+    /* CONTACT in the navigation flips the ID card to its back. */
+    $('a[href="#contact"]')?.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        setFlipped(true);
+        setMobileMenu(false);
+        smoothScroll($("#home"));
+    });
+
+    /* Other normal links close the mobile menu. */
+    navAnchors.forEach((link) => {
+        if (link === requirementsToggle) return;
+        if (link.getAttribute("href") === "#contact") return;
+
+        link.addEventListener("click", () => setMobileMenu(false));
     });
 
 
-/* ================================
-   CLICK FOLDER
-================================ */
+    /* ================================
+       COURSE REQUIREMENTS
+    ================================ */
+    function openRequirement(id) {
+        const target = contents.get(id);
+        if (!target) return;
 
-function toggleRequirement(requirement) {
-
-    /*
-     * Clicking the same folder again
-     * returns to the three folders.
-     */
-
-    if (activeRequirement === requirement) {
-
-        resetRequirements();
-
-        return;
-    }
-
-    showRequirement(requirement);
-
-}
-
-
-/* ================================
-   SHOW COURSE REQUIREMENT
-================================ */
-
-function showRequirement(requirement) {
-
-    const selected =
-        document.getElementById(requirement);
-
-    if (!selected) return;
-
-
-    /*
-     * Hide all requirement contents.
-     */
-
-    document
-        .querySelectorAll(".requirement-content")
-        .forEach(content => {
-
-            content.classList.remove("active");
-
+        contents.forEach((content) => {
+            content.hidden = content !== target;
         });
 
+        folderContainer.hidden = true;
+        display.hidden = false;
+        toolbar.hidden = false;
 
-    /*
-     * Hide the three folders.
-     */
+        activeRequirement = id;
+        lastFolderButton = $(`.folder-item[data-section="${id}"]`, folderContainer);
 
-    folders.style.display = "none";
-
-
-    /*
-     * Show selected content.
-     */
-
-    display.style.display = "block";
-
-    selected.classList.add("active");
-
-    activeRequirement = requirement;
-
-
-    /*
-     * Show BACK button.
-     */
-
-    if (backButton) {
-
-        backButton.style.display = "flex";
-
+        smoothScroll(requirementsSection);
+        backButton.focus({ preventScroll: true });
     }
 
-}
+    function closeRequirement() {
+        if (!activeRequirement) return;
 
-
-/* ================================
-   RESET REQUIREMENTS
-================================ */
-
-function resetRequirements() {
-
-    /*
-     * Hide requirement content.
-     */
-
-    document
-        .querySelectorAll(".requirement-content")
-        .forEach(content => {
-
-            content.classList.remove("active");
-
+        contents.forEach((content) => {
+            content.hidden = true;
         });
 
+        display.hidden = true;
+        toolbar.hidden = true;
+        folderContainer.hidden = false;
 
-    /*
-     * Show folders again.
-     */
+        activeRequirement = null;
 
-    folders.style.display = "grid";
-
-
-    /*
-     * Hide content container.
-     */
-
-    display.style.display = "none";
-
-
-    /*
-     * Hide BACK button.
-     */
-
-    if (backButton) {
-
-        backButton.style.display = "none";
-
+        smoothScroll(requirementsSection);
+        lastFolderButton?.focus({ preventScroll: true });
     }
 
+    /* Show how many files each folder holds. */
+    $$(".folder-item", folderContainer).forEach((folder) => {
+        const count = $$(".requirement-card", contents.get(folder.dataset.section) ?? document.createElement("div")).length;
+        const label = $(".folder-count", folder);
 
-    /*
-     * Reset active requirement.
-     */
+        if (label && count) {
+            label.textContent = `${count} ${count === 1 ? "ITEM" : "ITEMS"}`;
+        }
+    });
 
-    activeRequirement = null;
+    /* Clicking a folder. */
+    folderContainer?.addEventListener("click", (event) => {
+        const folder = event.target.closest(".folder-item");
+        if (folder) openRequirement(folder.dataset.section);
+    });
 
-}
+    /* Back button. */
+    backButton?.addEventListener("click", closeRequirement);
+
+    /* COURSE REQUIREMENTS in the navigation. */
+    requirementsToggle?.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        // while a folder is open, this returns to the folders
+        if (activeRequirement) {
+            closeRequirement();
+            setDropdown(false);
+            return;
+        }
+
+        setDropdown(!dropdown.classList.contains("open"));
+    });
+
+    /* Dropdown links open their folder directly. */
+    requirementsMenu?.addEventListener("click", (event) => {
+        const link = event.target.closest("a[data-section]");
+        if (!link) return;
+
+        event.preventDefault();
+
+        openRequirement(link.dataset.section);
+        setDropdown(false);
+        setMobileMenu(false);
+    });
+
+    /* Placeholder links (href="#") should not jump to the top. */
+    requirementsSection?.addEventListener("click", (event) => {
+        const link = event.target.closest('a[href="#"], a[aria-disabled="true"]');
+        if (link) event.preventDefault();
+    });
 
 
-/* ================================
-   BACK TO FOLDERS
-================================ */
+    /* ================================
+       GLOBAL CLOSING BEHAVIOUR
+    ================================ */
+    document.addEventListener("click", (event) => {
+        if (dropdown && !dropdown.contains(event.target)) {
+            setDropdown(false);
+        }
+    });
 
-backButton?.addEventListener("click", () => {
+    document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
 
-    resetRequirements();
-
-});
-
-
-/* ================================
-   DROPDOWN CLOSING
-================================ */
-
-document.addEventListener("click", event => {
-
-    if (
-        dropdown &&
-        !dropdown.contains(event.target)
-    ) {
-
-        dropdown.classList.remove("open");
-
-    }
-
-});
+        if (dropdown.classList.contains("open")) {
+            setDropdown(false);
+            requirementsToggle.focus();
+        } else if (navLinksList.classList.contains("open")) {
+            setMobileMenu(false);
+            navToggle.focus();
+        } else {
+            closeRequirement();
+        }
+    });
+})();
