@@ -7,247 +7,173 @@
 
     <title>Elaine L. Sarmiento | Portfolio</title>
 
-    <!--for fonts-->
+    <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link
         href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=DM+Serif+Display&family=Montserrat:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!--navigation-->
+<!-- navigation -->
 <header class="site-header">
-    <nav class="navbar">
-        <a href="#home" class="logo">
-            E.L.S.
-        </a>
+    <nav class="navbar" aria-label="Main navigation">
+        <a href="#home" class="logo">E.L.S.</a>
 
-        <ul class="nav-links">
-            <li>
-                <a href="#home">
-                    HOME
-                </a>
-            </li>
+        <button type="button" class="nav-toggle" id="navToggle"
+            aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
 
-            <li>
-                <a href="#about">
-                    ABOUT
-                </a>
-            </li>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT</a></li>
 
-            <!--course req.-->
+            <!-- course requirements dropdown -->
             <li class="dropdown">
-                <a href="#requirements" id="requirementsToggle" class="dropdown-toggle">
+                <a href="#requirements" id="requirementsToggle" class="dropdown-toggle"
+                    aria-haspopup="true" aria-expanded="false" aria-controls="requirementsMenu">
                     COURSE REQUIREMENTS
                     <span class="dropdown-arrow"></span>
                 </a>
 
                 <ul class="dropdown-menu" id="requirementsMenu">
-                    <li>
-                        <a href="#quizzes" data-section="quizzes">
-                            QUIZZES
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#laboratory" data-section="laboratory">
-                            LABORATORY ACTIVITIES
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#exams" data-section="exams">
-                            EXAMS
-                        </a>
-                    </li>
+                    <li><a href="#quizzes" data-section="quizzes">QUIZZES</a></li>
+                    <li><a href="#activities" data-section="activities">ACTIVITIES</a></li>
+                    <li><a href="#exams" data-section="exams">EXAMS</a></li>
+                    <li><a href="#fproj" data-section="fproj">FINAL PROJECT</a></li>
                 </ul>
             </li>
-            <li>
 
-            <li>
-                <a href="#education">
-                    EDUCATION
-                </a>
-            </li>   
-                
-                <a href="#contact">
-                    CONTACT
-                </a>
-            </li>
+            <li><a href="#education">EDUCATION</a></li>
+            <li><a href="#contact">CONTACT</a></li>
         </ul>
     </nav>
 </header>
 
 <main>
 
-<!--id front-->
+<!-- id card -->
 <section id="home" class="page home-page">
-    <div class="id-card-wrapper">
-        <div class="id-card-flipper" id="idCard">
-            
-            <!--front part-->
-            <div class="id-card-face id-card-front">
-                <div class="stars">
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                </div>
-                
-                <div class="id-card-middle">
-                    
-                    <div class="side-stars">
-                        <span>✦</span>
-                        <span>✦</span>
-                        <span>✦</span>
-                        <span>✦</span>
-                        
+    <div class="id-card-stage">
+        <div class="id-card-wrapper">
+            <div class="id-card-flipper" id="idCard" role="button" tabindex="0"
+                aria-label="Student ID card. Press to flip it over.">
+
+                <!-- front -->
+                <div class="id-card-face id-card-front" id="idFront">
+                    <div class="stars">
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
                     </div>
-                    
-                    <div class="profile-picture">
-                        <img src="profile.jpg" alt="Elaine Sarmiento">
-                    </div>
-                    
-                    <div class="student-information">
-                        <div class="info-row">
-                            <span>NAME</span>
-                            <strong>Elaine L. Sarmiento</strong>
+
+                    <div class="id-card-middle">
+                        <div class="side-stars">
+                            <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
                         </div>
 
-                        <div class="info-row">
-                            <span>STUDENT NUMBER</span>
-                            <strong>202410064</strong>
+                        <div class="profile-picture">
+                            <img src="profile.jpg" alt="Elaine Sarmiento">
                         </div>
 
-                        <div class="info-row">
-                            <span>PROGRAM</span>
-                            <strong>BS Computer Science</strong>
+                        <div class="student-information">
+                            <div class="info-row">
+                                <span>NAME</span>
+                                <strong>Elaine L. Sarmiento</strong>
+                            </div>
+
+                            <div class="info-row">
+                                <span>STUDENT NUMBER</span>
+                                <strong>202410064</strong>
+                            </div>
+
+                            <div class="info-row">
+                                <span>PROGRAM</span>
+                                <strong>BS Computer Science</strong>
+                            </div>
+
+                            <div class="info-row">
+                                <span>SECTION</span>
+                                <strong>BSCS - 3D</strong>
+                            </div>
+
+                            <div class="info-row">
+                                <span>COURSE ENROLLED</span>
+                                <strong>DCIT 26 - Application Development &amp;
+                                    <br>Emerging Technologies</strong>
+                            </div>
+
+                            <div class="signature">Ellie</div>
                         </div>
 
-                        <div class="info-row">
-                            <span>SECTION</span>
-                            <strong>BSCS - 3D</strong>
-                        </div>
-
-                        <div class="info-row">
-                            <span>COURSE ENROLLED</span>
-                            <strong>DCIT 26 - Application Development & 
-                            <br>Emerging Technologies</strong>
-                        </div>
-
-                        <div class="signature">
-                            Ellie
+                        <div class="side-stars">
+                            <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
                         </div>
                     </div>
 
-                    <div class="side-stars">
-                        <span>✦</span>
-                        <span>✦</span>
-                        <span>✦</span>
-                        <span>✦</span>
-                        
+                    <div class="stars">
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                    </div>
+
+                    <div class="flip-hint">CLICK THE CARD TO FLIP</div>
+                </div>
+
+                <!-- back (contacts) -->
+                <div class="id-card-face id-card-back" id="idBack">
+                    <div class="stars">
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                    </div>
+
+                    <div class="contact-card-content">
+                        <p class="contact-small-title">LET'S CONNECT</p>
+                        <h2>CONTACT</h2>
+
+                        <p class="contact-description">
+                            Feel free to reach out to me through the following platforms.
+                        </p>
+
+                        <div class="contact-row">
+                            <span>EMAIL</span>
+                            <a href="mailto:elaine.sarmiento@cvsu.edu.ph">elaine.sarmiento@cvsu.edu.ph</a>
+                        </div>
+
+                        <div class="contact-row">
+                            <span>GITHUB</span>
+                            <a href="https://github.com/elliepse24" target="_blank" rel="noopener noreferrer">github.com/elliepse24</a>
+                        </div>
+
+                        <div class="contact-row">
+                            <span>LINKEDIN</span>
+                            <a href="https://www.linkedin.com/in/elaine-sarmiento-338395349/" target="_blank" rel="noopener noreferrer">Elaine Sarmiento</a>
+                        </div>
+
+                        <div class="contact-row">
+                            <span>JOBSTREET</span>
+                            <a href="https://ph.jobstreet.com/profiles/elaine-sarmiento-qSsLkx2lnl" target="_blank" rel="noopener noreferrer">Elaine Sarmiento</a>
+                        </div>
+
+                        <div class="back-signature">E.L.S.</div>
+                    </div>
+
+                    <div class="stars">
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
+                        <span>✦</span><span>✦</span><span>✦</span><span>✦</span>
                     </div>
                 </div>
 
-                <div class="stars">
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                </div>
-
-                <div class="flip-hint">
-                    CLICK THE CARD TO FLIP
-                </div>
-            </div>
-
-            <!--back part contacts-->
-            <div class="id-card-face id-card-back">
-
-                <div class="stars">
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                </div>
-
-                <div class="contact-card-content">
-                    <p class="contact-small-title">
-                        LET'S CONNECT</p>
-                    <h2>CONTACT</h2>
-
-                    <p class="contact-description">
-                        Feel free to reach out to me
-                        through the following platforms.
-                    </p>
-
-                    <div class="contact-row">
-                        <span>EMAIL</span>
-                        <a href="mailto:elaine.sarmiento@cvsu.edu.ph">
-                                elaine.sarmiento@cvsu.edu.ph
-                        </a>
-                    </div>
-
-                    <div class="contact-row">
-                        <span>GITHUB</span>
-                        <a href="https://github.com/elliepse24" target="_blank" rel="noopener noreferrer">
-                            github.com/elliepse24
-                        </a>
-                    </div>
-
-                    <div class="contact-row">
-                        <span>LINKEDIN</span>
-                        <a href="https://www.linkedin.com/in/elaine-sarmiento-338395349/" target="_blank" rel="noopener noreferrer">
-                            Elaine Sarmiento
-                        </a>
-                    </div>
-
-                    <div class="contact-row">
-                        <span>JOBSTREET</span>
-                        <a href="https://ph.jobstreet.com/profiles/elaine-sarmiento-qSsLkx2lnl" target="_blank" rel="noopener noreferrer">
-                            Elaine Sarmiento
-                        </a>
-                    </div>
-
-                    <div class="back-signature">
-                        E.L.S.
-                    </div>
-                </div>
-
-                <div class="stars">
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                    <span>✦</span>
-                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!--about page-->
+<!-- about -->
 <section id="about" class="page about-page">
-
     <div class="about-card">
         <div class="about-content">
 
@@ -260,184 +186,179 @@
 
             <p>I am a BS Computer Science student passionate about data analysis, research, and statistics.</p>
 
-            <p>I enjoy exploring and learning how technology and statistics work together to understand data, identify methods, 
-              and produce a solution for real-world problems.</p>
+            <p>I enjoy exploring and learning how technology and statistics work together to understand data, identify methods,
+                and produce a solution for real-world problems.</p>
 
             <p>I aspire to become a statistician and data analyst who uses technology and research to create meaningful and reliable insights.</p>
-
-            
         </div>
     </div>
 </section>
 
-<!--course req-->
+<!-- course requirements -->
 <section id="requirements" class="page requirements-page">
     <div class="requirements-content">
+
         <div class="requirements-heading">
             <p>MY COURSE WORK</p>
             <h1>COURSE REQUIREMENTS</h1>
         </div>
 
-        <!--course folders-->
+        <!-- folders -->
         <div class="folder-container" id="folderContainer">
-            
-            <!--quiz-->
-            <div class="folder-item" onclick="toggleRequirement('quizzes')">
-                <div class="folder">
-                    <div class="folder-tab"></div>
-                    <div class="folder-front">
-                        <span>★</span>
-                    </div>
-                </div>
 
-                <h3>QUIZZES</h3>
-            </div>
+            <button type="button" class="folder-item" data-section="quizzes">
+                <span class="folder">
+                    <span class="folder-tab"></span>
+                    <span class="folder-front"><span class="folder-icon">★</span></span>
+                </span>
+                <span class="folder-label">QUIZZES</span>
+                <span class="folder-count"></span>
+            </button>
 
-            <!-- lab acts-->
-            <div class="folder-item" onclick="toggleRequirement('laboratory')">
-                <div class="folder">
-                    <div class="folder-tab"></div>
-                    <div class="folder-front">
-                        <span>★</span>
-                    </div>
-                </div>
+            <button type="button" class="folder-item" data-section="activities">
+                <span class="folder">
+                    <span class="folder-tab"></span>
+                    <span class="folder-front"><span class="folder-icon">★</span></span>
+                </span>
+                <span class="folder-label">ACTIVITIES</span>
+                <span class="folder-count"></span>
+            </button>
 
-                <h3>LABORATORY<br>
-                    ACTIVITIES
-                </h3>
-            </div>
+            <button type="button" class="folder-item" data-section="exams">
+                <span class="folder">
+                    <span class="folder-tab"></span>
+                    <span class="folder-front"><span class="folder-icon">★</span></span>
+                </span>
+                <span class="folder-label">EXAMS</span>
+                <span class="folder-count"></span>
+            </button>
 
-            <!--exam-->
-            <div class="folder-item" onclick="toggleRequirement('exams')">
-                <div class="folder">
-                    <div class="folder-tab"></div>
-                    <div class="folder-front">
-                        <span>★</span>
-                    </div>
-                </div>
-                
-                <h3>EXAMS</h3>
-            </div>
+            <button type="button" class="folder-item" data-section="fproj">
+                <span class="folder">
+                    <span class="folder-tab"></span>
+                    <span class="folder-front"><span class="folder-icon">★</span></span>
+                </span>
+                <span class="folder-label">FINAL<br>PROJECT</span>
+                <span class="folder-count"></span>
+            </button>
         </div>
 
-        <!--content-->
-        <button class="back-to-folders" onclick="showRequirementFolders()"
-            aria-label="Back to Course Requirements">
-            ←
-        </button>
-        
-            <!-- quiz content-->
-            <div id="quizzes" class="requirement-content">
-            <div class="requirement-display" id="requirementDisplay"></div>
-                <h2>MIDTERM QUIZZES</h2>
+        <!-- back button (shown only while a folder is open) -->
+        <div class="requirement-toolbar" id="requirementToolbar" hidden>
+            <button type="button" class="back-button" id="backButton"
+                aria-label="Back to Course Requirements" title="Back to folders">
+                <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                    <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5" />
+                    <path d="M28 14 L18 24 L28 34" fill="none" stroke="currentColor" stroke-width="5.5"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- folder contents -->
+        <div class="requirement-display" id="requirementDisplay" hidden>
+
+            <!-- quizzes -->
+            <div id="quizzes" class="requirement-content" hidden>
+                <h2>MIDTERM &amp; FINALS QUIZZES</h2>
 
                 <div class="requirement-grid">
                     <article class="requirement-card">
-                        <img src="Quiz 1 Midterm - DCIT26.jfif" alt="Quiz1">
+                        <img src="Quiz 1 Midterm - DCIT26.jfif" alt="Quiz 1 Midterm" loading="lazy">
                         <h3>QUIZ 1 Midterms</h3>
                         <h4>Score: 13/20</h4>
-                        <a href="Quiz 1 Midterm - DCIT26.jfif">
-                            VIEW QUIZ
-                        </a>
+                        <a href="Quiz 1 Midterm - DCIT26.jfif" target="_blank" rel="noopener">VIEW QUIZ</a>
                     </article>
 
                     <article class="requirement-card">
-                        <img src="Quiz 2 Midterm.png" alt="Quiz2">
+                        <img src="Quiz 2 Midterm.png" alt="Quiz 2 Midterm" loading="lazy">
                         <h3>QUIZ 2 Midterms</h3>
                         <h4>Score: 19/20</h4>
-                        <a href="Quiz 2 Midterm.png">
-                            VIEW QUIZ
-                        </a>
+                        <a href="Quiz 2 Midterm.png" target="_blank" rel="noopener">VIEW QUIZ</a>
                     </article>
 
                     <article class="requirement-card">
-                        <img src="Quiz 3 Midterm.png" alt="Quiz3">
+                        <img src="Quiz 3 Midterm.png" alt="Quiz 3 Midterm" loading="lazy">
                         <h3>QUIZ 3 Midterms</h3>
                         <h4>Score: 20/20</h4>
-                        <a href="Quiz 3 Midterm.png">
-                            VIEW QUIZ
-                        </a>
+                        <a href="Quiz 3 Midterm.png" target="_blank" rel="noopener">VIEW QUIZ</a>
                     </article>
 
                     <article class="requirement-card">
-                        <img src="Long Quiz Midterm.png" alt="Long Quiz">
+                        <img src="Long Quiz Midterm.png" alt="Long Quiz Midterm" loading="lazy">
                         <h3>Long Quiz Midterms</h3>
                         <h4>Score: 44/45</h4>
-                        <a href="Long Quiz Midterm.png">
-                            VIEW QUIZ
-                        </a>
+                        <a href="Long Quiz Midterm.png" target="_blank" rel="noopener">VIEW QUIZ</a>
                     </article>
 
                     <article class="requirement-card">
-                        <img src="Quiz 4 Finals.png" alt="Quiz4">
+                        <img src="Quiz 4 Finals.png" alt="Quiz 4 Finals" loading="lazy">
                         <h3>Quiz 4 Finals</h3>
                         <h4>Score: 20/20</h4>
-                        <a href="Quiz 4 Finals.png">
-                            VIEW QUIZ
-                        </a>
+                        <a href="Quiz 4 Finals.png" target="_blank" rel="noopener">VIEW QUIZ</a>
                     </article>
 
                     <article class="requirement-card">
-                        <img src="Quiz 5 Finals.png" alt="Quiz5">
+                        <img src="Quiz 5 Finals.png" alt="Quiz 5 Finals" loading="lazy">
                         <h3>Quiz 5 Finals</h3>
                         <h4>Score: 20/20</h4>
-                        <a href="Quiz 5 Finals.png">
-                            VIEW QUIZ
-                        </a>
-                    </article>
-
-                </div>
-            </div>
-
-            <!--lab acts content-->
-            <div id="laboratory" class="requirement-content">
-                <h2>LABORATORY ACTIVITIES</h2>
-
-                <div class="requirement-grid">
-                    <article class="requirement-card">
-                        <div class="activity-icon">
-                            ★
-                        </div>
-
-                        <h3>LABORATORY 1</h3>
-                        <a href="">
-                            VIEW ACTIVITY
-                        </a>
-                    </article>
-
-                    <article class="requirement-card">
-                        <div class="activity-icon">
-                            ★
-                        </div>
-
-                        <h3>LABORATORY 2</h3>
-                        <a href="#">
-                            VIEW ACTIVITY
-                        </a>
+                        <a href="Quiz 5 Finals.png" target="_blank" rel="noopener">VIEW QUIZ</a>
                     </article>
                 </div>
             </div>
 
-            <!--exam contents-->
-            <div id="exams" class="requirement-content">
-                <h2>EXAMINATIONS</h2>
+            <!-- laboratory activities -->
+            <div id="activities" class="requirement-content" hidden>
+                <h2>ACTIVITIES</h2>
+
                 <div class="requirement-grid">
                     <article class="requirement-card">
-                        <img src="DCIT26 Midterm.jfif" alt="Midterm Exam">
+                        <div class="activity-icon">★</div>
+                        <h3>ACTIVITY 1</h3>               
+                        <a href="Module 1_Comprehensive Report.pdf" target="_blank" rel="noopener">VIEW ACTIVITY</a>
+                    </article>
+
+                    <article class="requirement-card">
+                        <div class="activity-icon">★</div>
+                        <h3>ACTIVITY 2</h3>
+                        <a href="Module 2_Comprehensive Interview.pdf" target="_blank" rel="noopener">VIEW ACTIVITY</a>
+                    </article>
+                </div>
+            </div>
+
+            <!-- exams -->
+            <div id="exams" class="requirement-content" hidden>
+                <h2>EXAMINATION</h2>
+
+                <div class="requirement-grid">
+                    <article class="requirement-card">
+                        <img src="DCIT26 Midterm.jfif" alt="Midterm Exam" loading="lazy">
                         <h3>Midterm Exam</h3>
                         <h4>Score: 61/70 (Note: No +10 yet)</h4>
-                        <a href="DCIT26 Midterm.jfif">
-                            VIEW EXAM
-                        </a>
-                    </article>                 
+                        <a href="DCIT26 Midterm.jfif" target="_blank" rel="noopener">VIEW EXAM</a>
+                    </article>
                 </div>
             </div>
-        </div>
+
+            <!-- final project -->
+            <div id="fproj" class="requirement-content" hidden>
+                <h2>FINAL PROJECT</h2>
+
+                <div class="requirement-grid">
+                    <article class="requirement-card">
+                        <!-- swap this image/link for your final project file -->
+                        <h3>Final Project Criteria</h3>
+                        <h4>Score: 97/100</h4>
+                        <a href="DCIT26_FinalProject_Score.pdf" target="_blank" rel="noopener">VIEW FILE</a>
+                    </article>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
 
-<!--educ back-->
+<!-- education -->
 <section id="education" class="page education-page">
     <div class="education-heading">
         <p>MY ACADEMIC BACKGROUND</p>
@@ -446,9 +367,7 @@
 
     <div class="education-list">
         <div class="education-entry">
-            <div class="education-date">
-                2024 - PRESENT
-            </div>
+            <div class="education-date">2024 - PRESENT</div>
 
             <div class="education-school">
                 <h3>Bachelor of Science in Computer Science</h3>
@@ -458,9 +377,7 @@
         </div>
 
         <div class="education-entry">
-            <div class="education-date">
-                2022 - 2024
-            </div>
+            <div class="education-date">2022 - 2024</div>
 
             <div class="education-school">
                 <h3>Senior High School</h3>
@@ -470,9 +387,7 @@
         </div>
 
         <div class="education-entry">
-            <div class="education-date">
-                2018 - 2022
-            </div>
+            <div class="education-date">2018 - 2022</div>
 
             <div class="education-school">
                 <h3>Junior High School</h3>
@@ -483,11 +398,11 @@
     </div>
 </section>
 
-<!--contact targ-->
-<section id="contact"class="contact-anchor">
-</section>
+<!-- contact anchor -->
+<section id="contact" class="contact-anchor"></section>
+
 </main>
-<!--js-->
+
 <script src="script.js"></script>
 </body>
 </html>
